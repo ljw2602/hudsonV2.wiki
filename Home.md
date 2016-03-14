@@ -3,14 +3,14 @@ Welcome to the hudson v.2 wiki!
 ### Introduction
 
 ### Enhancement
-- Transaction class
-    - Introduced Transaction class to track the history of entire executions
-    - Throws an exception when the requested execution's date is not latest; app/AATrader example no longer works
-- Bankroll class
-    - Introduced Bankroll class to track the account balance
-    - Initialize capital once, and consequently update the balance after each execution
+- Chronological backtesting
+    - Prevents look-ahead bias
+    - Throws an exception when the requested execution's date is not latest; app/AATrader example no longer works as is
+- EODBalanceSet class
+    - Introduces brokerage account concept to track the account balance in dollars
+    - Initializes initial capital, and consequently updates the cash balance and the value of open positions every day
     - Throws an exception when the balance goes to negative after the requested execution
-- next
+    - Enables to calculate more interesting statistics such as beta and alpha
 
 ### hudson v.1 Debug
 - lib/Price.cpp : error in switch statement 
